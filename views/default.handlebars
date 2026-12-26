@@ -2602,9 +2602,12 @@
         }
 
         function setSessionActivity() { sessionActivity = Date.now(); QH('idleTimeoutNotify', ''); }
+        document.addEventListener('visibilitychange', function () {
+            if (!document.hidden && serverinfo && serverinfo.timeout) { checkIdleSessionTimeout(); }
+        });
         function checkIdleSessionTimeout() {
             var delta = (Date.now() - sessionActivity);
-            if (delta > serverinfo.timeout) {
+            if (delta >= serverinfo.timeout) {
                 if (desktop != null) { // Disconnect remote desktop
                     desktop.Stop();
                     webRtcDesktopReset();

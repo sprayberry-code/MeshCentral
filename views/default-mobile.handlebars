@@ -1604,9 +1604,12 @@
         }
 
         function setSessionActivity() { sessionActivity = Date.now(); }
+        document.addEventListener('visibilitychange', function () {
+            if (!document.hidden && serverinfo && serverinfo.timeout) { checkIdleSessionTimeout(); }
+        });
         function checkIdleSessionTimeout() {
             var delta = (Date.now() - sessionActivity);
-            if (delta > serverinfo.timeout) {
+            if (delta >= serverinfo.timeout) {
                 if (desktop != null) { // Disconnect remote desktop
                     desktop.Stop();
                     desktopNode = desktop = null;
