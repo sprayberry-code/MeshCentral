@@ -2602,6 +2602,9 @@
         }
 
         function setSessionActivity() { sessionActivity = Date.now(); QH('idleTimeoutNotify', ''); }
+        document.addEventListener('visibilitychange', function () {
+            if (!document.hidden && serverinfo && serverinfo.timeout) { checkIdleSessionTimeout(); }
+        });
         function checkIdleSessionTimeout() {
             var delta = (Date.now() - sessionActivity);
             if (delta > serverinfo.timeout) {
